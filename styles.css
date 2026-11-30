@@ -1,0 +1,294 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eae6e6;
+    background-image: url("Captura de pantalla 2026-10-14 085120.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: "Work Sans", sans-serif;
+    min-height: 100vh;
+}
+
+h1, h2 {
+    font-family: "Montserrat", sans-serif;
+}
+
+header {
+    background-color: #3b4948;
+    padding: 30px;
+    display: flex;
+    margin: 20px auto;
+    width: 85%;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: white;
+    font-size: 18px;
+}
+
+main {
+    margin: 30px auto;
+    width: 85%;
+}
+
+.panel {
+    background-color: rgba(30, 45, 45, 0.95);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+#seccion-login {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+label {
+    color: white;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #607574;
+    background-color: #263838;
+    color: white;
+    font-family: "Work Sans", sans-serif;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #8bb8b0;
+    box-shadow: 0 0 6px rgba(139, 184, 176, 0.5);
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: "Work Sans", sans-serif;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button[type="submit"] {
+    background-color: #4f7771;
+    color: white;
+    width: 100%;
+}
+
+button[type="submit"]:hover {
+    background-color: #63958d;
+}
+
+#sistema {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+
+.barra-usuario {
+    grid-column: 1 / -1;
+}
+
+
+.formulario-productos {
+    grid-column: 1;
+    max-width: 100%;
+}
+
+
+.lista-productos {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.barra-usuario {
+    background-color: rgba(30, 45, 45, 0.95);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+#cerrar-sesion {
+    background-color: #c94c4c;
+    color: white;
+}
+
+#cerrar-sesion:hover {
+    background-color: #e33f3f;
+}
+
+.formulario-productos {
+    max-width: 650px;
+}
+
+#cancelar-edicion {
+    background-color: #d6dede;
+    color: #263838;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.filtros {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filtros input,
+.filtros select {
+    margin-bottom: 0;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+    min-width: 650px;
+}
+
+th {
+    background-color: #405654;
+    padding: 12px;
+    text-align: left;
+    font-family: "Montserrat", sans-serif;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #455957;
+}
+
+tbody tr:hover {
+    background-color: #263838;
+}
+
+td button {
+    margin: 3px;
+    background-color: #e8eeee;
+    color: #263838;
+}
+
+td button:hover {
+    background-color: #cbd6d5;
+}
+
+td button:last-child {
+    background-color: #c94c4c;
+    color: white;
+}
+
+td button:last-child:hover {
+    background-color: #e33f3f;
+}
+
+#mensaje-login,
+#mensaje-producto {
+    color: #ffffff;
+    margin-top: 12px;
+}
+
+footer {
+    width: 85%;
+    margin: 20px auto;
+    text-align: center;
+    padding: 15px;
+}
+
+footer p {
+    color: white;
+    font-size: 15px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* DISEÑO PARA CELULARES */
+@media (max-width: 800px) {
+
+    header {
+        width: 95%;
+        text-align: center;
+    }
+
+    #sistema {
+    grid-template-columns: 1fr;
+    }
+
+    .barra-usuario,
+    .formulario-productos,
+    .lista-productos {
+        grid-column: 1;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-usuario {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .tabla-contenedor {
+        overflow-x: auto;
+    }
+
+    footer {
+        width: 95%;
+    }
+}

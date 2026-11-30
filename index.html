@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de inventario - Urban Loft</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Librería de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Urban Loft</h1>
+        <p>Administración e inventario de prendas</p>
+    </header>
+
+    <main>
+
+        <!-- INICIO DE SESIÓN -->
+        <section id="seccion-login" class="panel">
+            <h2>Iniciar sesión</h2>
+
+            <form id="form-login">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" required>
+
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Iniciar sesión</button>
+            </form>
+
+            <p id="mensaje-login"></p>
+        </section>
+
+        <!-- SISTEMA DE INVENTARIO -->
+        <div id="sistema" hidden>
+
+            <div class="barra-usuario">
+                <p>Sesión iniciada: <span id="usuario"></span></p>
+                <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+            </div>
+
+            <!-- REGISTRAR PRODUCTOS -->
+            <section class="panel formulario-productos">
+                <h2 id="titulo-formulario">Registrar productos</h2>
+
+                <form id="form-productos">
+
+                    <label for="nombre-producto">Nombre del producto</label>
+                    <input
+                        type="text"
+                        id="nombre-producto"
+                        placeholder="Ej. Camisa"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="precio-producto">Precio unitario ($)</label>
+                    <input
+                        type="number"
+                        id="precio-producto"
+                        placeholder="Ej. 150"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <label for="cantidad-producto">Cantidad</label>
+                    <input
+                        type="number"
+                        id="cantidad-producto"
+                        placeholder="Ej. 10"
+                        min="0"
+                        step="1"
+                        required
+                    >
+
+                    <button type="submit" id="btn-registrar">
+                        Registrar producto
+                    </button>
+
+                    <button type="button" id="cancelar-edicion" hidden>
+                        Cancelar edición
+                    </button>
+
+                </form>
+
+                <p id="mensaje-producto"></p>
+            </section>
+
+            <!-- LISTA DE PRODUCTOS -->
+            <section class="panel lista-productos">
+
+                <h2>Lista de productos</h2>
+
+                <div class="filtros">
+
+                    <input
+                        type="search"
+                        id="buscar-producto"
+                        placeholder="Buscar producto..."
+                    >
+
+                    <select id="filtro-stock">
+                        <option value="todos">Todos los productos</option>
+                        <option value="existencia">Con existencia</option>
+                        <option value="agotados">Sin existencia</option>
+                    </select>
+
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio unitario</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-productos">
+                            <tr>
+                                <td colspan="5">Cargando productos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sistema de inventario Urban Loft</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
